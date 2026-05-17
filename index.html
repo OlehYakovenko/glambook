@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlamBook — Маркетплейс краси</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f0eb;min-height:100vh}
+  :root{--dark:#1a1a2e;--gold:#c9a96e;--light:#f9f7f4;--border:#e0d6ca;--text:#2c2c2a;--muted:#7a7269;--white:#fff;--green:#3B6D11}
+
+  /* NAV */
+  nav{background:var(--dark);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+  .logo{color:#fff;font-size:20px;font-weight:600;letter-spacing:-0.5px}.logo span{color:var(--gold)}
+  .nav-links{display:flex;gap:20px}.nav-links a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:14px;transition:color .15s}.nav-links a:hover{color:var(--gold)}
+  .nav-btn{background:var(--gold);color:var(--dark);border:none;padding:8px 18px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,#1a1a2e 0%,#2d2d4e 100%);padding:60px 20px;text-align:center}
+  .hero h1{color:#fff;font-size:32px;font-weight:700;margin-bottom:12px;line-height:1.2}
+  .hero h1 span{color:var(--gold)}
+  .hero p{color:rgba(255,255,255,0.7);font-size:16px;margin-bottom:32px}
+  .search-box{background:#fff;border-radius:16px;padding:8px;display:flex;gap:8px;max-width:540px;margin:0 auto 24px}
+  .search-box input{flex:1;border:none;outline:none;padding:10px 14px;font-size:15px;border-radius:10px;background:transparent}
+  .search-box select{border:none;outline:none;padding:10px 14px;font-size:15px;border-radius:10px;background:#f5f0eb;color:var(--text);cursor:pointer}
+  .search-box button{background:var(--dark);color:var(--gold);border:none;padding:10px 22px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+  .hero-stats{display:flex;gap:32px;justify-content:center}
+  .hero-stat{text-align:center}.hero-stat strong{display:block;color:#fff;font-size:22px;font-weight:700}
+  .hero-stat span{color:rgba(255,255,255,0.6);font-size:13px}
+
+  /* CATS */
+  .cats-section{padding:32px 20px 16px;max-width:960px;margin:0 auto}
+  .section-title{font-size:20px;font-weight:600;color:var(--text);margin-bottom:16px}
+  .cats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+  .cat-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:18px 12px;text-align:center;cursor:pointer;transition:all .15s}
+  .cat-card:hover,.cat-card.active{background:var(--dark);border-color:var(--dark)}
+  .cat-card:hover .cat-icon,.cat-card.active .cat-icon{filter:none}
+  .cat-card:hover .cat-name,.cat-card.active .cat-name{color:var(--gold)}
+  .cat-icon{font-size:28px;margin-bottom:8px}
+  .cat-name{font-size:14px;font-weight:500;color:var(--text)}
+
+  /* MASTERS */
+  .masters-section{padding:16px 20px 40px;max-width:960px;margin:0 auto}
+  .filters-row{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;align-items:center}
+  .filter-btn{padding:7px 16px;border-radius:20px;border:1px solid var(--border);background:var(--white);font-size:13px;color:var(--muted);cursor:pointer;transition:all .15s}
+  .filter-btn.active{background:var(--dark);color:var(--gold);border-color:var(--dark)}
+  .filter-label{font-size:13px;color:var(--muted);margin-right:4px}
+  .masters-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+  .master-card{background:var(--white);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all .2s;cursor:pointer}
+  .master-card:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,0.1)}
+  .card-top{background:linear-gradient(135deg,#f0ebe4,#e8ddd4);padding:24px 20px 20px;display:flex;gap:14px;align-items:center}
+  .avatar{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;flex-shrink:0;border:3px solid rgba(255,255,255,0.8)}
+  .master-info .name{font-size:16px;font-weight:600;color:var(--text)}
+  .master-info .spec{font-size:13px;color:var(--muted);margin-top:3px}
+  .rating-row{display:flex;align-items:center;gap:6px;margin-top:8px}
+  .stars{color:var(--gold);font-size:14px}.rating{font-size:14px;font-weight:600;color:var(--text)}
+  .reviews{font-size:12px;color:var(--muted)}
+  .badge-new{background:#fff3cd;color:#7a4e1a;font-size:11px;padding:2px 8px;border-radius:6px;font-weight:600;margin-left:auto}
+  .card-body{padding:16px 20px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .tag{font-size:12px;padding:4px 10px;border-radius:8px;background:#f5f0eb;color:#7a6551;border:1px solid var(--border)}
+  .slots-label{font-size:12px;color:var(--muted);margin-bottom:8px}
+  .slots-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+  .slot{padding:5px 11px;border-radius:7px;font-size:12px;background:#f0ebe4;color:#5a3e2b;border:1px solid var(--border);cursor:pointer;transition:all .15s}
+  .slot:hover{background:var(--dark);color:var(--gold);border-color:var(--dark)}
+  .card-footer{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border)}
+  .price{font-size:17px;font-weight:700;color:var(--dark)}.price small{font-size:12px;font-weight:400;color:var(--muted)}
+  .btn-book{background:var(--dark);color:var(--gold);border:none;padding:9px 20px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+  .btn-book:hover{background:#2d2d4e}
+  .dist{font-size:12px;color:var(--muted);margin-top:6px;display:flex;align-items:center;gap:4px}
+
+  /* MODAL */
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:200;align-items:center;justify-content:center;padding:20px}
+  .overlay.show{display:flex}
+  .modal{background:var(--white);border-radius:20px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:28px}
+  .modal-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px}
+  .modal-title{font-size:19px;font-weight:700;color:var(--text)}
+  .modal-close{background:none;border:none;font-size:22px;cursor:pointer;color:var(--muted);line-height:1}
+  .modal-master-row{display:flex;gap:14px;align-items:center;background:#f5f0eb;border-radius:12px;padding:14px;margin-bottom:22px}
+  .modal-av{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600}
+  .modal-mn{font-size:15px;font-weight:600;color:var(--text)}.modal-ms{font-size:13px;color:var(--muted);margin-top:2px}
+  .step-label{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:10px}
+  .services-list{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+  .svc-item{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;transition:all .15s}
+  .svc-item:hover,.svc-item.sel{border-color:var(--gold);background:#fdf8f1}
+  .svc-n{font-size:14px;font-weight:500;color:var(--text)}.svc-d{font-size:12px;color:var(--muted);margin-top:2px}
+  .svc-p{font-size:16px;font-weight:700;color:var(--dark)}
+  .dates-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px;scrollbar-width:none}
+  .dates-row::-webkit-scrollbar{display:none}
+  .date-btn{flex-shrink:0;text-align:center;padding:10px 14px;border-radius:12px;border:1.5px solid var(--border);cursor:pointer;min-width:58px;transition:all .15s}
+  .date-btn.sel{background:var(--dark);border-color:var(--dark)}
+  .date-btn.sel .dd,.date-btn.sel .dn{color:var(--gold)}
+  .dd{font-size:11px;color:var(--muted)}.dn{font-size:17px;font-weight:600;color:var(--text);margin-top:3px}
+  .times-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:24px}
+  .time-btn{padding:10px;text-align:center;border-radius:9px;border:1.5px solid var(--border);font-size:13px;color:var(--text);cursor:pointer;transition:all .15s}
+  .time-btn:hover:not(.busy){border-color:var(--gold)}
+  .time-btn.sel{background:var(--dark);color:var(--gold);border-color:var(--dark)}
+  .time-btn.busy{color:var(--border);background:#fafafa;cursor:default;text-decoration:line-through}
+  .total-row{display:flex;justify-content:space-between;align-items:center;padding:16px;background:#f5f0eb;border-radius:12px;margin-bottom:16px}
+  .total-row span{font-size:14px;color:var(--muted)}.total-row strong{font-size:20px;font-weight:700;color:var(--dark)}
+  .btn-confirm{width:100%;padding:15px;background:var(--dark);color:var(--gold);border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;transition:all .15s}
+  .btn-confirm:hover:not(:disabled){background:#2d2d4e}
+  .btn-confirm:disabled{opacity:0.4;cursor:default}
+
+  /* SUCCESS */
+  .success-wrap{display:none;text-align:center;padding:10px 0}
+  .success-wrap.show{display:block}
+  .success-icon{width:72px;height:72px;background:#e8f5e0;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:32px}
+  .success-title{font-size:20px;font-weight:700;color:var(--text);margin-bottom:8px}
+  .success-sub{font-size:15px;color:var(--muted);margin-bottom:24px}
+  .success-card{background:#f5f0eb;border-radius:12px;padding:18px;text-align:left;margin-bottom:24px}
+  .sc-row{display:flex;justify-content:space-between;padding:6px 0;font-size:14px;border-bottom:1px solid var(--border)}
+  .sc-row:last-child{border-bottom:none}
+  .sc-row span:first-child{color:var(--muted)}.sc-row span:last-child{font-weight:600;color:var(--text)}
+  .btn-done{width:100%;padding:14px;background:var(--gold);color:var(--dark);border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer}
+
+  /* HOW IT WORKS */
+  .how-section{background:var(--dark);padding:48px 20px;text-align:center}
+  .how-section h2{color:#fff;font-size:24px;font-weight:700;margin-bottom:8px}
+  .how-section p{color:rgba(255,255,255,0.6);margin-bottom:36px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;max-width:800px;margin:0 auto}
+  .step{padding:24px 16px;text-align:center}
+  .step-num{width:44px;height:44px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:var(--dark);margin:0 auto 14px}
+  .step h3{color:#fff;font-size:15px;font-weight:600;margin-bottom:8px}
+  .step p{color:rgba(255,255,255,0.55);font-size:13px;line-height:1.5}
+
+  /* REVIEWS */
+  .reviews-section{padding:48px 20px;max-width:960px;margin:0 auto}
+  .reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:20px}
+  .review-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:18px}
+  .rv-header{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+  .rv-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600}
+  .rv-name{font-size:14px;font-weight:600;color:var(--text)}.rv-date{font-size:12px;color:var(--muted)}
+  .rv-stars{color:var(--gold);font-size:14px;margin-bottom:8px}
+  .rv-text{font-size:14px;color:var(--text);line-height:1.5}
+  .rv-master{font-size:12px;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+
+  /* FOOTER */
+  footer{background:var(--dark);padding:32px 20px;text-align:center}
+  footer p{color:rgba(255,255,255,0.4);font-size:13px;margin-top:12px}
+  .footer-logo{color:#fff;font-size:22px;font-weight:700}.footer-logo span{color:var(--gold)}
+
+  @media(max-width:600px){
+    .hero h1{font-size:24px}.hero-stats{gap:20px}
+    .nav-links{display:none}.times-grid{grid-template-columns:repeat(3,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Glam<span>Book</span></div>
+  <div class="nav-links">
+    <a href="#">Головна</a>
+    <a href="#">Майстри</a>
+    <a href="#">Категорії</a>
+    <a href="#">Відгуки</a>
+  </div>
+  <button class="nav-btn" onclick="alert('Реєстрація — в повній версії')">Увійти</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Знайди <span>майстра краси</span><br>та запишись онлайн</h1>
+  <p>Манікюр, волосся, косметологія, брови — в одному місці</p>
+  <div class="search-box">
+    <input type="text" placeholder="Яка послуга вас цікавить?" id="search-input">
+    <select id="city-select">
+      <option>Київ</option>
+      <option>Харків</option>
+      <option>Одеса</option>
+      <option>Львів</option>
+    </select>
+    <button onclick="doSearch()">🔍 Знайти</button>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong>1 240+</strong><span>майстрів</span></div>
+    <div class="hero-stat"><strong>18 500+</strong><span>записів</span></div>
+    <div class="hero-stat"><strong>4.9 ★</strong><span>середня оцінка</span></div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="cats-section">
+  <div class="section-title">Категорії послуг</div>
+  <div class="cats-grid">
+    <div class="cat-card active" onclick="filterByPage('all',this)"><div class="cat-icon">💅</div><div class="cat-name">Манікюр</div></div>
+    <div class="cat-card" onclick="filterByPage('hair',this)"><div class="cat-icon">✂️</div><div class="cat-name">Волосся</div></div>
+    <div class="cat-card" onclick="filterByPage('cosm',this)"><div class="cat-icon">🌿</div><div class="cat-name">Косметологія</div></div>
+    <div class="cat-card" onclick="filterByPage('brow',this)"><div class="cat-icon">👁️</div><div class="cat-name">Брови & Вії</div></div>
+    <div class="cat-card" onclick="filterByPage('makeup',this)"><div class="cat-icon">💄</div><div class="cat-name">Макіяж</div></div>
+    <div class="cat-card" onclick="filterByPage('mass',this)"><div class="cat-icon">🧖</div><div class="cat-name">Масаж</div></div>
+  </div>
+</section>
+
+<!-- MASTERS -->
+<section class="masters-section">
+  <div class="section-title">Майстри Києва</div>
+  <div class="filters-row">
+    <span class="filter-label">Сортування:</span>
+    <div class="filter-btn active">За рейтингом</div>
+    <div class="filter-btn">За відстанню</div>
+    <div class="filter-btn">За ціною</div>
+    <div class="filter-btn">Вільні сьогодні</div>
+  </div>
+  <div class="masters-grid" id="masters-grid"></div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <h2>Як це працює?</h2>
+  <p>Три кроки до ідеального запису</p>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><h3>Оберіть майстра</h3><p>Фільтруйте за послугою, районом та рейтингом</p></div>
+    <div class="step"><div class="step-num">2</div><h3>Оберіть час</h3><p>Дивіться реальний розклад та вільні слоти</p></div>
+    <div class="step"><div class="step-num">3</div><h3>Готово!</h3><p>Отримайте підтвердження та нагадування</p></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section">
+  <div class="section-title">Відгуки клієнтів</div>
+  <div class="reviews-grid">
+    <div class="review-card"><div class="rv-header"><div class="rv-av" style="background:#fde8f0;color:#993556">К</div><div><div class="rv-name">Катерина М.</div><div class="rv-date">15 травня 2026</div></div></div><div class="rv-stars">★★★★★</div><div class="rv-text">Аня — геній! Зробила неймовірний дизайн, дуже акуратно і швидко. Записалась через GlamBook і все пройшло ідеально.</div><div class="rv-master">✓ Аня Коваль · Манікюр</div></div>
+    <div class="review-card"><div class="rv-header"><div class="rv-av" style="background:#d9f0e8;color:#2d6e4e">О</div><div><div class="rv-name">Олексій П.</div><div class="rv-date">12 травня 2026</div></div></div><div class="rv-stars">★★★★★</div><div class="rv-text">Марина — топовий стиліст. Результат фарбування перевершив очікування. Дуже задоволений, рекомендую!</div><div class="rv-master">✓ Марина Лисенко · Фарбування</div></div>
+    <div class="review-card"><div class="rv-header"><div class="rv-av" style="background:#ede0f5;color:#5a3e75">Т</div><div><div class="rv-name">Тетяна В.</div><div class="rv-date">10 травня 2026</div></div></div><div class="rv-stars">★★★★★</div><div class="rv-text">Вікторія робить ламінування бровей — казка! Зручно, що можна записатись онлайн і обрати час самій.</div><div class="rv-master">✓ Вікторія Шевченко · Брови</div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Glam<span>Book</span></div>
+  <p>© 2026 GlamBook · Маркетплейс краси · Київ, Україна</p>
+  <p style="margin-top:6px">MVP — Воркшит №11 | Тема 11–12</p>
+</footer>
+
+<!-- BOOKING MODAL -->
+<div class="overlay" id="overlay" onclick="closeBg(event)">
+  <div class="modal">
+    <div id="booking-view">
+      <div class="modal-header">
+        <div class="modal-title">Онлайн-запис</div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-master-row">
+        <div class="modal-av" id="m-av">А</div>
+        <div><div class="modal-mn" id="m-name"></div><div class="modal-ms" id="m-spec"></div></div>
+      </div>
+      <div class="step-label">1. Послуга</div>
+      <div class="services-list" id="svc-list"></div>
+      <div class="step-label">2. Дата</div>
+      <div class="dates-row" id="dates-row"></div>
+      <div class="step-label">3. Час</div>
+      <div class="times-grid" id="times-grid"></div>
+      <div class="total-row"><span>Вартість</span><strong id="total">— грн</strong></div>
+      <button class="btn-confirm" id="btn-ok" disabled onclick="confirmBooking()">Підтвердити запис →</button>
+    </div>
+    <div class="success-wrap" id="success-view">
+      <div class="success-icon">✓</div>
+      <div class="success-title">Запис підтверджено!</div>
+      <div class="success-sub">Деталі надіслано на ваш телефон</div>
+      <div class="success-card">
+        <div class="sc-row"><span>Майстер</span><span id="s-name"></span></div>
+        <div class="sc-row"><span>Послуга</span><span id="s-svc"></span></div>
+        <div class="sc-row"><span>Дата</span><span id="s-date"></span></div>
+        <div class="sc-row"><span>Час</span><span id="s-time"></span></div>
+        <div class="sc-row"><span>Комісія платформи</span><span>12%</span></div>
+        <div class="sc-row"><span>Сума</span><span id="s-price"></span></div>
+      </div>
+      <button class="btn-done" onclick="closeModal()">Чудово! 🎉</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DAYS=['Нд','Пн','Вт','Ср','Чт','Пт','Сб'];
+const MASTERS=[
+  {name:'Аня Коваль',spec:'Манікюр & педикюр',cat:'all',av:'А',avBg:'#f5e8d0',avC:'#7a4e1a',rating:'4.9',rev:127,dist:'0.8',
+   tags:['Гель-лак','Нарощення','Дизайн'],
+   services:[{n:'Манікюр з гель-лаком',p:450,d:'1.5 год'},{n:'Педикюр класичний',p:550,d:'2 год'},{n:'Нарощення нігтів',p:800,d:'2.5 год'}],
+   slots:['14:00','15:30','17:00'],times:['09:00','10:30','12:00','13:30','15:00','16:30','18:00'],busy:['10:30','13:30'],badge:'Топ'},
+  {name:'Марина Лисенко',spec:'Стиліст-колорист',cat:'hair',av:'М',avBg:'#ede0f5',avC:'#5a3e75',rating:'4.8',rev:89,dist:'1.2',
+   tags:['Фарбування','Стрижка','Кератин'],
+   services:[{n:'Жіноча стрижка',p:700,d:'1 год'},{n:'Фарбування коренів',p:900,d:'2 год'},{n:'Кератинове випрямлення',p:1800,d:'3 год'}],
+   slots:['13:00','16:00'],times:['10:00','12:00','13:00','14:00','16:00','18:00'],busy:['12:00'],badge:''},
+  {name:'Олена Мороз',spec:'Косметолог',cat:'cosm',av:'О',avBg:'#d9f0e8',avC:'#2d6e4e',rating:'4.7',rev:54,dist:'2.1',
+   tags:['Чистка','Пілінг','RF-ліфтинг'],
+   services:[{n:'Механічна чистка',p:650,d:'1.5 год'},{n:'Хімічний пілінг',p:800,d:'1 год'},{n:'RF-ліфтинг',p:1200,d:'1.5 год'}],
+   slots:['10:00','12:00','14:30'],times:['09:30','11:00','12:30','14:00','15:30','17:00'],busy:['11:00','14:00'],badge:'Новинка'},
+  {name:'Вікторія Шевченко',spec:'Майстер брів та вій',cat:'brow',av:'В',avBg:'#fce8e8',avC:'#993556',rating:'5.0',rev:203,dist:'0.5',
+   tags:['Ламінування','Фарбування','Нарощення вій'],
+   services:[{n:'Ламінування брів',p:400,d:'1 год'},{n:'Фарбування+корекція',p:350,d:'45 хв'},{n:'Нарощення вій',p:700,d:'2 год'}],
+   slots:['11:00','15:00'],times:['09:00','10:00','11:00','13:00','14:00','15:00','16:00'],busy:['09:00','16:00'],badge:''},
+  {name:'Ірина Бондаренко',spec:'Макіяж & перманент',cat:'makeup',av:'І',avBg:'#e8e0f5',avC:'#4e3a75',rating:'4.9',rev:147,dist:'1.5',
+   tags:['Весільний','Вечірній','Перманент'],
+   services:[{n:'Денний макіяж',p:600,d:'1 год'},{n:'Весільний макіяж',p:1500,d:'2.5 год'},{n:'Перманентний макіяж',p:2500,d:'3 год'}],
+   slots:['12:00','15:00'],times:['09:00','11:00','12:00','14:00','15:00','17:00'],busy:['11:00'],badge:''},
+  {name:'Дмитро Савченко',spec:'Масаж & SPA',cat:'mass',av:'Д',avBg:'#d4e8f0',avC:'#1a5e75',rating:'4.8',rev:76,dist:'1.8',
+   tags:['Релакс','Лімфодренаж','Антицелюліт'],
+   services:[{n:'Релаксаційний масаж',p:700,d:'1 год'},{n:'Лімфодренажний',p:900,d:'1.5 год'},{n:'Антицелюлітний',p:850,d:'1.5 год'}],
+   slots:['11:00','14:00','17:00'],times:['09:00','11:00','13:00','14:00','16:00','17:00'],busy:['13:00'],badge:''}
+];
+
+let curCat='all', selM=0, selSvc=-1, selDate=0, selTime='', selSvcObj=null;
+
+function renderMasters(cat){
+  const grid=document.getElementById('masters-grid');
+  grid.innerHTML='';
+  MASTERS.filter(m=>cat==='all'||m.cat===cat||m.cat==='all'&&cat!=='all').forEach((m,i)=>{
+    if(cat!=='all'&&m.cat!==cat)return;
+    const c=document.createElement('div');
+    c.className='master-card';
+    c.innerHTML=`
+      <div class="card-top">
+        <div class="avatar" style="background:${m.avBg};color:${m.avC}">${m.av}</div>
+        <div class="master-info">
+          <div class="name">${m.name}${m.badge?` <span class="badge-new">${m.badge}</span>`:''}</div>
+          <div class="spec">${m.spec}</div>
+          <div class="rating-row"><span class="stars">★★★★${m.rating==='5.0'?'★':'☆'}</span><span class="rating">${m.rating}</span><span class="reviews">(${m.rev} відгуків)</span></div>
+          <div class="dist">📍 ${m.dist} км від центру</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="tags">${m.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        <div class="slots-label">⏰ Вільні слоти сьогодні:</div>
+        <div class="slots-row">${m.slots.map(s=>`<div class="slot" onclick="openModal(${MASTERS.indexOf(m)});event.stopPropagation()">${s}</div>`).join('')}</div>
+        <div class="card-footer">
+          <div><div class="price">від ${Math.min(...m.services.map(s=>s.p))} грн <small>/ ${m.services[0].d}</small></div></div>
+          <button class="btn-book" onclick="openModal(${MASTERS.indexOf(m)});event.stopPropagation()">Записатись</button>
+        </div>
+      </div>`;
+    c.addEventListener('click',()=>openModal(MASTERS.indexOf(m)));
+    grid.appendChild(c);
+  });
+}
+
+function filterByPage(cat,el){
+  curCat=cat;
+  document.querySelectorAll('.cat-card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  renderMasters(cat==='all'?'all':cat);
+}
+
+function doSearch(){
+  const q=document.getElementById('search-input').value.toLowerCase();
+  const grid=document.getElementById('masters-grid');
+  grid.innerHTML='';
+  MASTERS.forEach((m,i)=>{
+    const match=m.name.toLowerCase().includes(q)||m.spec.toLowerCase().includes(q)||m.tags.some(t=>t.toLowerCase().includes(q));
+    if(!q||match){
+      renderOneMaster(m,i,grid);
+    }
+  });
+}
+
+function renderOneMaster(m,i,grid){renderMasters('all');}
+
+function openModal(idx){
+  selM=idx;selSvc=-1;selDate=0;selTime='';selSvcObj=null;
+  const m=MASTERS[idx];
+  document.getElementById('m-av').textContent=m.av;
+  document.getElementById('m-av').style.background=m.avBg;
+  document.getElementById('m-av').style.color=m.avC;
+  document.getElementById('m-name').textContent=m.name;
+  document.getElementById('m-spec').textContent=m.spec;
+  document.getElementById('total').textContent='— грн';
+  document.getElementById('btn-ok').disabled=true;
+  document.getElementById('booking-view').style.display='block';
+  document.getElementById('success-view').classList.remove('show');
+  buildServices(m);buildDates();buildTimes(m);
+  document.getElementById('overlay').classList.add('show');
+}
+
+function buildServices(m){
+  const el=document.getElementById('svc-list');el.innerHTML='';
+  m.services.forEach((s,i)=>{
+    const d=document.createElement('div');d.className='svc-item';
+    d.innerHTML=`<div><div class="svc-n">${s.n}</div><div class="svc-d">⏱ ${s.d}</div></div><div class="svc-p">${s.p} грн</div>`;
+    d.onclick=()=>{
+      document.querySelectorAll('.svc-item').forEach(x=>x.classList.remove('sel'));
+      d.classList.add('sel');selSvc=i;selSvcObj=s;
+      document.getElementById('total').textContent=s.p+' грн';checkOk();
+    };
+    el.appendChild(d);
+  });
+}
+
+function buildDates(){
+  const el=document.getElementById('dates-row');el.innerHTML='';
+  const today=new Date();
+  for(let i=0;i<7;i++){
+    const d=new Date(today);d.setDate(today.getDate()+i);
+    const btn=document.createElement('div');btn.className='date-btn'+(i===0?' sel':'');
+    btn.innerHTML=`<div class="dd">${DAYS[d.getDay()]}</div><div class="dn">${d.getDate()}</div>`;
+    btn.onclick=(()=>{const ii=i;return()=>{
+      document.querySelectorAll('.date-btn').forEach(b=>b.classList.remove('sel'));
+      btn.classList.add('sel');selDate=ii;buildTimes(MASTERS[selM]);
+    }})();
+    el.appendChild(btn);
+  }
+}
+
+function buildTimes(m){
+  const el=document.getElementById('times-grid');el.innerHTML='';
+  m.times.forEach(t=>{
+    const busy=selDate===0&&m.busy.includes(t);
+    const btn=document.createElement('div');btn.className='time-btn'+(busy?' busy':'');
+    btn.textContent=t;
+    if(!busy)btn.onclick=()=>{
+      document.querySelectorAll('.time-btn:not(.busy)').forEach(b=>b.classList.remove('sel'));
+      btn.classList.add('sel');selTime=t;checkOk();
+    };
+    el.appendChild(btn);
+  });
+}
+
+function checkOk(){document.getElementById('btn-ok').disabled=!(selSvc>=0&&selTime);}
+
+function confirmBooking(){
+  if(selSvc<0||!selTime)return;
+  const m=MASTERS[selM];const s=selSvcObj;
+  const today=new Date();today.setDate(today.getDate()+selDate);
+  const ds=today.getDate()+'.'+(today.getMonth()+1)+'.'+today.getFullYear();
+  document.getElementById('s-name').textContent=m.name;
+  document.getElementById('s-svc').textContent=s.n;
+  document.getElementById('s-date').textContent=ds;
+  document.getElementById('s-time').textContent=selTime;
+  document.getElementById('s-price').textContent=s.p+' грн';
+  document.getElementById('booking-view').style.display='none';
+  document.getElementById('success-view').classList.add('show');
+}
+
+function closeModal(){document.getElementById('overlay').classList.remove('show');}
+function closeBg(e){if(e.target===document.getElementById('overlay'))closeModal();}
+
+document.querySelectorAll('.filter-btn').forEach(b=>{
+  b.onclick=()=>{document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');}
+});
+
+renderMasters('all');
+</script>
+</body>
+</html>
